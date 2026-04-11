@@ -25,3 +25,13 @@ class Blockchain:
     def create_genesis_block(self):
         genesis_block = Block(0 , "Genesis Block", time(), "0")
         self.chain.append(genesis_block)
+
+    def get_latest_block(self):
+        return self.chain[-1]
+    
+    def add_block(self, new_block):
+        
+        new_block.previous_hash = self.get_latest_block().hash
+
+        new_block.hash = new_block.calculate_hash()
+        self.chain.append(new_block)
