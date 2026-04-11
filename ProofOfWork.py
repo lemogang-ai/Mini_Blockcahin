@@ -19,7 +19,9 @@ class Block:
     
 class Blockchain:
     def __init__(self):
-        self.chain= []
+        self.chain = []
         self.create_genesis_block()
 
-        
+    def create_genesis_block(self):
+        genesis_block = Block(0 , "Genesis Block", time(), "0")
+        self.chain.append(genesis_block)
