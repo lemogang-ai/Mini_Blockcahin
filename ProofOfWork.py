@@ -17,6 +17,13 @@ class Block:
         block_string = json.dumps(self.__dict__, sort_keys=True).encode()
         return hashlib.sha256(block_string).hexdigest()
     
+    def mine_block(self, difficulty):
+        target = "0" * difficulty
+        while self.hash[:difficulty] != target:
+            self.nonce +=1 
+            self.hash = self.calculate_hash()
+        print(f'Block Mined! Hash: {self.hash}')
+    
 class Blockchain:
     def __init__(self):
         self.chain = []
@@ -33,5 +40,5 @@ class Blockchain:
         
         new_block.previous_hash = self.get_latest_block().hash
 
-        new_block.hash = new_block.calculate_hash()
+        new_block.mine_block(self.difficulty)
         self.chain.append(new_block)
