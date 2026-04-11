@@ -3,7 +3,7 @@ import json
 
 from time import time
 
-class block:
+class Block:
     def __init__(self , timestamp , previous_hash , index , transactions):
         self.timestamp = timestamp
         self.transactions = transactions
@@ -16,3 +16,10 @@ class block:
         """we turn the block into a string to hash it """
         block_string = json.dumps(self.__dict__, sort_keys=True).encode()
         return hashlib.sha256(block_string).hexdigest()
+    
+class Blockchain:
+    def __init__(self):
+        self.chain= []
+        self.create_genesis_block()
+
+        
