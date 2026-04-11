@@ -17,5 +17,14 @@ class Block:
         block_string = json.dumps(self.__dict__, sort_keys=True).encode()
         return hashlib.sha256(block_string).hexdigest()
         
+class PoS_Blockchain:
+    def __init__(self):
+        self.chain = []
+        self.stakers = {}
 
+    def create_genesis_block():
+        return Block(0 , "Genesis", time(), "0", "Network")        
+
+    def add_staker(self , address , amount):
+        self.stakers[address] = amount
         
