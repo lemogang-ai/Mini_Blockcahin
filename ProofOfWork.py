@@ -1,6 +1,8 @@
 import hashlib
 import json
 
+from time import time
+
 class block:
     def __init__(self , timestamp , previous_hash , index , transactions):
         self.timestamp = timestamp
@@ -10,4 +12,7 @@ class block:
         self.previous_hash = previous_hash
         self.hash = self.calculate_hash()
 
-    
+    def calculate_hash(self):
+        """we turn the block into a string to hash it """
+        block_string = json.dumps(self.__dict__, sort_keys=True).encode()
+        return hashlib.sha256(block_string).hexdigest()
