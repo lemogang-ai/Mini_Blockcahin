@@ -1,6 +1,5 @@
 import hashlib
 import json
-
 from time import time
 
 class Block:
@@ -24,7 +23,7 @@ class Block:
             self.hash = self.calculate_hash()
         print(f'Block Mined! Hash: {self.hash}')
     
-class Blockchain:
+class PofBlockchain:
     def __init__(self):
         self.chain = []
         self.difficulty = 4
