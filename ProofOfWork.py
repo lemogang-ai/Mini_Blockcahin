@@ -45,14 +45,12 @@ class Blockchain:
 if __name__ == "__main__":
     my_stokvel_coin = Blockchain()
 
-    # Add blocks silently
     my_stokvel_coin.add_block(Block(1, {"amount": 500}, time(), ""))
     my_stokvel_coin.add_block(Block(2, {"amount": 200}, time(), ""))
 
     print("\n BLOCKCHAIN VIEW \n")
 
     for block in my_stokvel_coin.chain:
-        # Create a "Short Hash" (First 6 ... Last 6)
         short_hash = f"{block.hash[:6]}...{block.hash[-6:]}"
         short_prev = f"{block.previous_hash[:6]}...{block.previous_hash[-6:]}"
 
