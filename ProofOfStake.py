@@ -34,3 +34,16 @@ class PoS_Blockchain:
 
         winner = random.choices(addresses , weight=stakes, k=1)
         return winner[0]
+
+    def create_new_block(self , transactions):
+        latest_block = self.get_latest_block()
+
+        validator = self.pick_validator()
+
+        new_block = Block(
+            index =len(self.chain),
+            transactions=transactions,
+            timestamp=time(),
+            previous_hash=latest_block.hash,
+            validator=validator 
+        )
