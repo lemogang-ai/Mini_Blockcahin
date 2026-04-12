@@ -26,5 +26,11 @@ class PoS_Blockchain:
         return Block(0 , "Genesis", time(), "0", "Network")        
 
     def add_staker(self , address , amount):
-        self.stakers[address] = amount
-        
+        self.stakers[address] = amount     
+
+    def pick_validator(self):
+        addresses = list(self.stakers.keys())    
+        stakes = list(self.stakers.values())
+
+        winner = random.choices(addresses , weight=stakes, k=1)
+        return winner[0]
